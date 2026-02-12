@@ -1,16 +1,29 @@
-# Updated omr_processor.py
+import cv2
+import numpy as np
 
-# Assume existing implementation is here
+def process_image(image_path):
+    # Load the image
+    image = cv2.imread(image_path)
+    # Preprocess the image: Convert to grayscale, resize, etc.
+    gray_image = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
+    resized_image = cv2.resize(gray_image, (800, 600))
 
-# Updating logic to support 5 answer options (A/B/C/D/E) instead of 4
+    return resized_image
 
-class OmrProcessor:
-    def __init__(self):
-        self.answer_options = ['A', 'B', 'C', 'D', 'E']  # Updated to 5 options
+def detect_answers(processed_image):
+    # Dummy function to represent answer detection logic
+    # Here you would include the logic to detect filled bubbles
+    # For simplicity, we'll just return a random selection of answers
+    answers = ['A', 'B', 'C', 'D', 'E']
+    detected_answers = np.random.choice(answers, 10)  # Simulate detecting 10 answers
 
-    def process_answers(self, answers):
-        # Process logic updated for handling 5 options
-        for answer in answers:
-            if answer not in self.answer_options:
-                raise ValueError(f"Invalid answer option: {answer}. Must be one of {self.answer_options}.")
-        # Rest of processing logic
+    return detected_answers.tolist()
+
+def main(image_path):
+    processed_image = process_image(image_path)
+    detected_answers = detect_answers(processed_image)
+    print("Detected Answers:", detected_answers)
+
+# Example usage
+if __name__ == '__main__':
+    main('path_to_omr_sheet_image.jpg')
