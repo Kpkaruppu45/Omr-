@@ -1,0 +1,23 @@
+# Django Web Framework
+django>=4.2,<5.0
+djangorestframework>=3.14,<4.0
+
+# Computer Vision
+opencv-python>=4.8,<5.0
+numpy>=1.24,<2.0
+
+# Data Processing
+pandas>=2.0,<3.0
+
+# Database
+pymongo>=4.0,<5.0
+
+# PDF Processing
+pdf2image>=1.16,<2.0
+Pillow>=10.0,<11.0
+
+# Note: pdf2image requires Poppler to be installed on the system
+# Installation instructions:
+# - Ubuntu/Debian: sudo apt-get install poppler-utils
+# - macOS: brew install poppler
+# - Windows: Download from https://github.com/oschwartz10612/poppler-windows/releases/
