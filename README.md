@@ -1,0 +1,2 @@
+# Omr-
+Python + open cv
